@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cyfrowy Dziennik Klas</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <!-- Logo i tytuł -->
+        <header>
+            <img src="logoklasa.png" alt="Logo" class="logo">
+            <h1>📚 Cyfrowy Dziennik 📚</h1>
+            <p>Wybierz klasę, aby zarządzać uczniami</p>
+        </header>
+
+        <!-- Kafelki z klasami -->
+        <main>
+            <div class="grid">
+                <button class="class-btn" onclick="openClass('1C')">1D</button>
+                <button class="class-btn" onclick="openClass('1B')">1E/2A</button>
+                <button class="class-btn" onclick="openClass('2A')">1B</button>
+                <button class="class-btn" onclick="openClass('2B')">1C</button>
+                <button class="class-btn" onclick="openClass('3A')">2C</button>
+                <button class="class-btn" onclick="openClass('3B')">5C</button>
+            </div>
+        </main>
+
+        <!-- Sekcja szczegółów klasy (ukryta na początku) -->
+        <section id="classDetails" class="hidden">
+            <button class="back-btn" onclick="goBack()">⬅️ Wróć</button>
+            <h2 id="className"></h2>
+
+            <!-- Tabela z uczniami -->
+            <table id="studentsTable">
+                <thead>
+                    <tr>
+                        <th>Grupa 1</th>
+                        <th>Grupa 2</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td id="group1"></td>
+                        <td id="group2"></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <!-- Przycisk dodawania ucznia -->
+            <button class="add-btn" onclick="showAddStudentForm()">➕ Dodaj ucznia</button>
+
+            <!-- Formularz dodawania ucznia (ukryty na początku) -->
+            <div id="addStudentForm" class="hidden">
+                <input type="text" id="studentName" placeholder="Imię i nazwisko">
+                <textarea id="studentDescriptionInput" placeholder="Opis (opcjonalnie)"></textarea>
+                <div style="display: flex; gap: 10px; margin-bottom: 10px;">
+                    <button id="group1Btn" class="group-btn" onclick="selectGroup('Grupa 1')">Grupa 1</button>
+                    <button id="group2Btn" class="group-btn" onclick="selectGroup('Grupa 2')">Grupa 2</button>
+                </div>
+                <div class="form-buttons">
+                    <button onclick="addStudent()">Zapisz</button>
+                    <button onclick="hideAddStudentForm()">Anuluj</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sekcja szczegółów ucznia (ukryta na początku) -->
+        <section id="studentDetails" class="hidden">
+            <button class="back-btn" onclick="goBackToClass()">⬅️ Wróć do klasy</button>
+            <h2 id="studentClassName"></h2>
+            <h3 id="studentGroupName"></h3>
+            <h3 id="studentFullName"></h3>
+            <p id="studentDescription"></p> <!-- TUTAJ JEST POPRAWNY ELEMENT <p> -->
+            <button class="edit-btn" onclick="showEditStudentForm()">✏️ Edytuj ucznia</button>
+
+            <!-- Formularz edycji ucznia (ukryty na początku) -->
+            <div id="editStudentForm" class="hidden">
+                <input type="text" id="editStudentName" placeholder="Imię i nazwisko">
+                <textarea id="editStudentDescription" placeholder="Opis (opcjonalnie)"></textarea>
+                <div style="display: flex; gap: 10px; margin-bottom: 10px;">
+                    <button id="editGroup1Btn" class="group-btn" onclick="selectEditGroup('Grupa 1')">Grupa 1</button>
+                    <button id="editGroup2Btn" class="group-btn" onclick="selectEditGroup('Grupa 2')">Grupa 2</button>
+                </div>
+                <div class="form-buttons">
+                    <button onclick="saveEditedStudent()">Zapisz zmiany</button>
+                    <button onclick="hideEditStudentForm()">Anuluj</button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
